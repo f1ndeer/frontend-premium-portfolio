@@ -1,0 +1,114 @@
+/* src/components/Navbar.module.css */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+    /* Чуть увеличили отступ для премиальности */
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    border-bottom: 1px solid transparent;
+}
+
+
+/* Эффект стекла при скролле или при включении светлой темы */
+
+.scrolled {
+    padding: 14px 0;
+    background: var(--nav-bg, rgba(0, 0, 0, 0.3));
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--nav-border, rgba(255, 255, 255, 0.05));
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-color, #ffffff);
+    text-decoration: none;
+    letter-spacing: -0.04em;
+    transition: opacity 0.3s ease;
+}
+
+.nav {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+@media (max-width: 968px) {
+    .nav {
+        display: none;
+    }
+}
+
+.link {
+    font-size: 0.9rem;
+    color: var(--text-muted, #a1a1aa);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.link:hover {
+    color: var(--text-color, #ffffff);
+}
+
+
+/* Блок справа: переключатель + кнопка */
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.themeToggle {
+    background: var(--toggle-bg, rgba(255, 255, 255, 0.05));
+    border: 1px solid var(--nav-border, rgba(255, 255, 255, 0.1));
+    color: var(--text-color, #fff);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s;
+}
+
+.themeToggle:hover {
+    background: var(--toggle-hover, rgba(255, 255, 255, 0.1));
+    transform: translateY(-2px);
+}
+
+.ctaButton {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--btn-text, #000);
+    background: var(--btn-bg, #ffffff);
+    border-radius: 12px;
+    /* Ушли от круга к мягкому квадрату для стиля */
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ctaButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}

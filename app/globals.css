@@ -1,25 +1,29 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* src/app/globals.css */
+
 :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 10, 10, 10;
+    --bg-color: #000000;
+    --text-main: #ffffff;
+    --text-muted: #a1a1aa;
+    --accent-glow: rgba(255, 255, 255, 0.05);
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
+html,
 body {
-    color: rgb(var(--foreground-rgb));
-    background: linear-gradient( to bottom, rgb(var(--background-start-rgb)), rgb(var(--background-end-rgb))) no-repeat;
-    background-attachment: fixed;
-    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
 }
 
-
-/* Hide scrollbar for an app-like feel */
+::selection {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
 
 ::-webkit-scrollbar {
     width: 0px;

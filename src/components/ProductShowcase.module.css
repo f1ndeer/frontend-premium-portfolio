@@ -1,0 +1,113 @@
+/* src/components/ProductShowcase.module.css */
+
+.section {
+    padding: 120px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 160px;
+    /* Огромные отступы между продуктами, как у Apple */
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+
+/* Переворачиваем каждый четный блок (шахматный порядок) */
+
+.row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.textBlock {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin: 0 0 16px 0;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted, #a1a1aa);
+    font-weight: 300;
+    line-height: 1.5;
+    margin: 0 0 40px 0;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 32px;
+}
+
+.button {
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #000;
+    background: #ffffff;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.button:hover {
+    transform: scale(1.05);
+    background: #e4e4e7;
+}
+
+.imageBlock {
+    flex: 1;
+    height: 600px;
+    width: 100%;
+    border-radius: 32px;
+    background: linear-gradient(135deg, #171717 0%, #0a0a0a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+
+/* Заглушка для фото/рендера продукта */
+
+.placeholderText {
+    color: rgba(255, 255, 255, 0.2);
+    font-family: monospace;
+    font-size: 1.2rem;
+}
+
+
+/* На мобильных всё выстраивается в колонку */
+
+@media (max-width: 968px) {
+    .row,
+    .row:nth-child(even) {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+    .textBlock {
+        align-items: center;
+    }
+    .imageBlock {
+        height: 400px;
+    }
+}
