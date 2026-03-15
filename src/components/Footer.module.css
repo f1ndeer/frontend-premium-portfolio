@@ -1,0 +1,102 @@
+/* src/components/Footer.module.css */
+
+.footer {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 120px 8% 40px 8%;
+    display: flex;
+    flex-direction: column;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 120px;
+    width: 100%;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* Жесткие линии над каждой колонкой, как в таблицах спецификаций */
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-top: 1px solid #333333;
+    padding-top: 24px;
+}
+
+.title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #666666;
+    margin-bottom: 8px;
+}
+
+.link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.link:hover {
+    color: #0066cc;
+    /* Наш плоский синий акцент */
+}
+
+
+/* Гигантская типографика */
+
+.massiveTextContainer {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+}
+
+.massiveText {
+    font-size: clamp(5rem, 16vw, 14rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.8;
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+
+/* Самый низ (Копирайт и локация) */
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

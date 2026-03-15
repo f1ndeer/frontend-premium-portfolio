@@ -2,34 +2,28 @@
 
 .overlay {
     position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Flat overlay, no blur */
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    z-index: 9999;
     padding: 24px;
 }
 
 .modal {
-    background: rgba(20, 20, 20, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 24px;
-    padding: 40px;
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 0;
+    /* Strict rectangle */
     width: 100%;
-    max-width: 480px;
+    max-width: 500px;
+    padding: 48px;
     position: relative;
-    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5);
-}
-
-.highlight {
-    color: #ffffff;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.1);
-    padding: 2px 8px;
-    border-radius: 6px;
 }
 
 .closeButton {
@@ -38,86 +32,153 @@
     right: 24px;
     background: none;
     border: none;
-    color: #a1a1aa;
-    font-size: 24px;
+    color: #666666;
     cursor: pointer;
-    transition: color 0.3s;
+    font-size: 1.5rem;
+    transition: color 0.2s ease;
+    padding: 8px;
+    line-height: 1;
 }
 
 .closeButton:hover {
-    color: #ffffff;
+    color: #000000;
 }
 
 .title {
     font-size: 2rem;
-    font-weight: 600;
-    color: #ffffff;
+    font-weight: 700;
     margin: 0 0 8px 0;
+    color: #000000;
     letter-spacing: -0.02em;
 }
 
 .subtitle {
-    color: #a1a1aa;
-    font-size: 1rem;
-    margin: 0 0 32px 0;
+    color: #0066cc;
+    margin-bottom: 32px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .form {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 0.85rem;
+    color: #000000;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
 }
 
 .input {
     width: 100%;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    color: #ffffff;
-    font-size: 1.1rem;
-    padding: 8px 0;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    color: #000000;
+    padding: 16px;
+    font-size: 1rem;
     outline: none;
-    transition: border-color 0.3s;
+    transition: border-color 0.2s ease;
+    font-family: inherit;
 }
 
 .input:focus {
-    border-bottom: 1px solid #ffffff;
+    border-color: #0066cc;
 }
 
+.textarea {
+    resize: vertical;
+}
 
-/* Убираем рамку у textarea и даем высоту */
+.fileDrop {
+    position: relative;
+    width: 100%;
+    height: 90px;
+    background-color: #ffffff;
+    border: 1px dashed #cccccc;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
 
-textarea.input {
-    resize: none;
-    height: 80px;
+.fileDrop:hover {
+    border-color: #0066cc;
+}
+
+.fileInput {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.fileText {
+    color: #666666;
+    font-size: 0.9rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.fileTextActive {
+    color: #0066cc;
 }
 
 .submitBtn {
-    margin-top: 16px;
+    width: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 0;
     padding: 16px;
-    border-radius: 40px;
-    background: #ffffff;
-    color: #000000;
-    font-size: 1.1rem;
-    font-weight: 500;
-    border: none;
+    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: transform 0.3s, opacity 0.3s;
+    margin-top: 8px;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .submitBtn:hover {
-    transform: scale(1.02);
+    background-color: #0066cc;
+    border-color: #0066cc;
 }
 
-.submitBtn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+.statusMessage {
+    margin-top: 8px;
+    text-align: left;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 16px;
+    background-color: #ffffff;
 }
 
-.successMsg {
-    text-align: center;
-    color: #4ade80;
-    /* Приятный зеленый */
-    font-size: 1.2rem;
-    padding: 40px 0;
+.statusSuccess {
+    border: 1px solid #0066cc;
+    color: #0066cc;
+}
+
+.statusError {
+    border: 1px solid #cc0000;
+    color: #cc0000;
 }

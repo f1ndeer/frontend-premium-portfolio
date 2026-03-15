@@ -1,10 +1,12 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import styles from "./ContactModal.module.css"; // Import the CSS module
 
 export default function ContactModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [serviceType, setServiceType] = useState("");
+  const [productId, setProductId] = useState("");
   
   const [formData, setFormData] = useState({
     name: "",
@@ -13,13 +15,32 @@ export default function ContactModal() {
   });
   
   const [file, setFile] = useState<File | null>(null);
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState({ text: "", isError: false });
 
-  // Слушаем событие открытия модалки
   useEffect(() => {
-    const handleOpen = (e: unknown) => {
-      setServiceType(e.detail?.serviceType || "Общая консультация");
+    const handleOpen = async (e: any) => {
+      setServiceType(e.detail?.serviceType || "General Consultation");
+      setProductId(String(e.detail?.productId || ""));
       setIsOpen(true);
+
+      const token = localStorage.getItem("token");
+      if (token) {
+        try {
+          const res = await fetch("http://localhost:5000/api/me", {
+            headers: { "Authorization": `Bearer ${token}` }
+          });
+          if (res.ok) {
+            const user = await res.json();
+            setFormData(prev => ({ 
+              ...prev, 
+              name: user.name, 
+              contact: user.email 
+            }));
+          }
+        } catch (err) { 
+          console.log("Profile not synced"); 
+        }
+      }
     };
 
     window.addEventListener("open-contact-modal", handleOpen);
@@ -29,147 +50,124 @@ export default function ContactModal() {
   const closeModal = () => {
     setIsOpen(false);
     setTimeout(() => {
-      setStatus("");
+      setStatus({ text: "", isError: false });
       setFormData({ name: "", contact: "", message: "" });
       setFile(null);
-    }, 300); // Очищаем после закрытия
+      setProductId("");
+    }, 200);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("Отправка...");
+    setStatus({ text: "Processing request...", isError: false });
+
+    const token = localStorage.getItem("token");
 
     try {
-      // Упаковываем данные для отправки с файлом
       const submitData = new FormData();
       submitData.append("name", formData.name);
       submitData.append("contact", formData.contact);
       submitData.append("serviceType", serviceType);
       submitData.append("message", formData.message);
+      submitData.append("productId", productId); 
       
-      if (file) {
-        submitData.append("file", file);
-      }
+      if (file) submitData.append("file", file);
 
       const res = await fetch("http://localhost:5000/api/contact", {
         method: "POST",
-        body: submitData // Отправляем как FormData
+        headers: {
+          ...(token && { "Authorization": `Bearer ${token}` })
+        },
+        body: submitData 
       });
 
       if (res.ok) {
-        setStatus("✅ Заявка отправлена!");
-        setTimeout(closeModal, 2000); // Закрываем через 2 секунды
+        setStatus({ text: "Request submitted successfully.", isError: false });
+        window.dispatchEvent(new Event("auth-success")); 
+        setTimeout(closeModal, 1500);
       } else {
-        setStatus("❌ Ошибка сервера");
+        const errorData = await res.json();
+        setStatus({ text: `Error: ${errorData.error || "Submission failed"}`, isError: true });
       }
     } catch (error) {
       console.error(error);
-      setStatus("❌ Ошибка сети");
+      setStatus({ text: "Network error. Please try again.", isError: true });
     }
   };
 
   if (!isOpen) return null;
 
-  // Проверяем, нужна ли загрузка файла
-  const needsFileUpload = serviceType.includes("3D");
+  const needsFileUpload = serviceType.toLowerCase().includes("3d") || serviceType.toLowerCase().includes("print") || serviceType.toLowerCase().includes("design");
 
   return (
-    <div style={{
-      position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
-      background: 'rgba(0, 0, 0, 0.7)', backdropFilter: 'blur(8px)',
-      display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 9999, padding: '20px'
-    }}>
+    <div className={styles.overlay}>
       <motion.div 
-        initial={{ opacity: 0, scale: 0.95, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        style={{
-          background: '#121214', border: '1px solid #27272a', borderRadius: '24px',
-          width: '100%', maxWidth: '500px', padding: '40px', position: 'relative',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
-        }}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 20 }}
+        transition={{ duration: 0.2 }}
+        className={styles.modal}
       >
-        {/* Кнопка закрытия (крестик) */}
-        <button 
-          onClick={closeModal}
-          style={{ position: 'absolute', top: '24px', right: '24px', background: 'none', border: 'none', color: '#a1a1aa', cursor: 'pointer', fontSize: '1.2rem' }}
-        >
+        <button onClick={closeModal} className={styles.closeButton}>
           ✕
         </button>
 
-        {/* Заголовок */}
-        <h2 style={{ fontSize: '2rem', fontWeight: 700, margin: '0 0 16px 0', color: '#fff' }}>
-          Оформить заказ
+        <h2 className={styles.title}>
+          Initiate Request
         </h2>
-        
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '32px' }}>
-          <span style={{ color: '#a1a1aa', fontSize: '0.9rem' }}>Выбрано:</span>
-          <span style={{ background: '#27272a', padding: '6px 12px', borderRadius: '8px', fontSize: '0.9rem', color: '#fff', fontWeight: 500 }}>
-            {serviceType}
-          </span>
-        </div>
+        <p className={styles.subtitle}>
+           {serviceType}
+        </p>
 
-        {/* Форма */}
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <form onSubmit={handleSubmit} className={styles.form}>
           
-          <input 
-            required type="text" placeholder="Как вас зовут?"
-            value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})}
-            style={{ width: '100%', background: 'transparent', border: 'none', borderBottom: '1px solid #3f3f46', color: '#fff', padding: '12px 0', fontSize: '1rem', outline: 'none' }}
-          />
+          <div className={styles.inputGroup}>
+            <label className={styles.label}>Full Name</label>
+            <input 
+              required type="text" placeholder="John Doe"
+              value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})}
+              className={styles.input}
+            />
+          </div>
 
-          <input 
-            required type="text" placeholder="Telegram или Email"
-            value={formData.contact} onChange={(e) => setFormData({...formData, contact: e.target.value})}
-            style={{ width: '100%', background: 'transparent', border: 'none', borderBottom: '1px solid #3f3f46', color: '#fff', padding: '12px 0', fontSize: '1rem', outline: 'none' }}
-          />
+          <div className={styles.inputGroup}>
+            <label className={styles.label}>Email / Phone</label>
+            <input 
+              required type="text" placeholder="contact@domain.com"
+              value={formData.contact} onChange={(e) => setFormData({...formData, contact: e.target.value})}
+              className={styles.input}
+            />
+          </div>
 
-          {/* ПОЛЕ ФАЙЛА - ПОЯВЛЯЕТСЯ ТОЛЬКО ДЛЯ 3D */}
           <AnimatePresence>
             {needsFileUpload && (
-              <motion.div 
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                style={{ overflow: 'hidden' }}
-              >
-                <div style={{ 
-                  position: 'relative', width: '100%', boxSizing: 'border-box', height: '120px', 
-                  background: 'rgba(255,255,255,0.02)', border: '1px dashed #52525b', borderRadius: '12px', 
-                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' 
-                }}>
-                  <input 
-                    type="file" onChange={(e) => setFile(e.target.files ? e.target.files[0] : null)}
-                    style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' }}
-                  />
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ color: '#a1a1aa', marginBottom: '8px' }}>
-                    <path d="M12 16L12 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M9 11L12 8 15 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M8 16H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  <p style={{ color: '#fff', fontSize: '0.9rem', margin: 0 }}>{file ? 'Файл готов:' : 'Прикрепить 3D-модель'}</p>
-                  <p style={{ color: '#a1a1aa', fontSize: '0.75rem', margin: '4px 0 0 0' }}>{file ? file.name : '(STL, OBJ, STEP, до 25MB)'}</p>
+              <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} style={{ overflow: 'hidden' }}>
+                <div className={styles.fileDrop}>
+                  <input type="file" onChange={(e) => setFile(e.target.files ? e.target.files[0] : null)} className={styles.fileInput} />
+                  <p className={`${styles.fileText} ${file ? styles.fileTextActive : ''}`}>
+                    {file ? file.name : 'Attach Reference File'}
+                  </p>
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
 
-          <textarea 
-            required rows={3} placeholder="Опишите вашу задачу..."
-            value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})}
-            style={{ width: '100%', background: 'transparent', border: 'none', borderBottom: '1px solid #3f3f46', color: '#fff', padding: '12px 0', fontSize: '1rem', outline: 'none', resize: 'vertical' }}
-          />
+          <div className={styles.inputGroup}>
+            <label className={styles.label}>Project Details</label>
+            <textarea 
+              required rows={3} placeholder="Please provide technical requirements..."
+              value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})}
+              className={`${styles.input} ${styles.textarea}`}
+            />
+          </div>
 
-          <motion.button 
-            type="submit" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
-            style={{ width: '100%', background: '#fff', color: '#000', border: 'none', borderRadius: '40px', padding: '16px', fontSize: '1.1rem', fontWeight: 600, cursor: 'pointer', marginTop: '10px' }}
-          >
-            Отправить запрос
-          </motion.button>
+          <button type="submit" className={styles.submitBtn}>
+            Confirm Order
+          </button>
 
-          {status && (
-            <div style={{ textAlign: 'center', color: status.includes('✅') ? '#4ade80' : '#f87171', fontSize: '0.9rem', marginTop: '-10px' }}>
-              {status}
+          {status.text && (
+            <div className={`${styles.statusMessage} ${status.isError ? styles.statusError : styles.statusSuccess}`}>
+              {status.text}
             </div>
           )}
         </form>

@@ -7,204 +7,224 @@ export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     contact: "",
-    serviceType: "Общая консультация",
+    serviceType: "General Consultation",
     message: "",
-    color: "#ffffff"
+    color: "#0066cc" // Changed default to your new flat blue accent
   });
 
   const [file, setFile] = useState<File | null>(null);
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState({ text: "", isError: false, show: false });
 
-const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("Отправка...");
+    setStatus({ text: "Sending request...", isError: false, show: true });
 
     try {
-      // 1. Создаем объект FormData (он умеет переносить файлы)
       const submitData = new FormData();
       submitData.append("name", formData.name);
       submitData.append("contact", formData.contact);
       submitData.append("serviceType", formData.serviceType);
       submitData.append("message", formData.message);
       
-      // Добавляем цвет, если это 3D
       if (formData.serviceType === "3D Product Design") {
         submitData.append("color", formData.color);
       }
       
-      // Если файл выбран, кладем его в поле 'file'
       if (file) {
         submitData.append("file", file);
       }
 
-      // 2. Отправляем без заголовка Content-Type (браузер сам поставит нужный для файлов)
       const res = await fetch("http://localhost:5000/api/contact", {
         method: "POST",
         body: submitData
       });
 
       if (res.ok) {
-        setStatus("✅ Заявка успешно отправлена! Мы скоро свяжемся.");
-        setFormData({ name: "", contact: "", serviceType: "Общая консультация", message: "", color: "#ffffff" });
+        setStatus({ text: "Request submitted successfully. We will contact you shortly.", isError: false, show: true });
+        setFormData({ name: "", contact: "", serviceType: "General Consultation", message: "", color: "#0066cc" });
         setFile(null);
       } else {
-        setStatus("❌ Ошибка сервера. Попробуйте позже.");
+        setStatus({ text: "Server error. Please try again later.", isError: true, show: true });
       }
     } catch (error) {
       console.error(error);
-      setStatus("❌ Ошибка сети. Проверьте, запущен ли бэкенд.");
+      setStatus({ text: "Network error. Please check your connection.", isError: true, show: true });
     }
   };
 
+  const inputStyle = {
+    width: '100%',
+    boxSizing: 'border-box' as const,
+    padding: '16px',
+    backgroundColor: '#ffffff',
+    border: '1px solid #e0e0e0',
+    borderRadius: '0', /* Strict rectangle */
+    color: '#000000',
+    fontSize: '1rem',
+    outline: 'none',
+    transition: 'border-color 0.2s ease',
+    fontFamily: 'inherit'
+    /* Removed all inset box-shadows */
+  };
+
   return (
-    <main style={{ paddingTop: '160px', paddingBottom: '100px', paddingLeft: '8%', paddingRight: '8%', minHeight: '100vh', display: 'flex', justifyContent: 'center' }}>
+    <main style={{ 
+      paddingTop: '160px', 
+      paddingBottom: '100px', 
+      paddingLeft: '8%', 
+      paddingRight: '8%', 
+      minHeight: '100vh', 
+      display: 'flex', 
+      justifyContent: 'center',
+      backgroundColor: '#ffffff', /* Pure white */
+      position: 'relative',
+      overflow: 'hidden'
+    }}>
       
+      {/* 🔥 DELETED: Background neon radial-gradient blur */}
+
       <motion.div 
-        initial={{ opacity: 0, y: 30 }} 
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        style={{ width: '100%', maxWidth: '600px' }}
+        initial={{ opacity: 0 }} 
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3 }} /* Snappy entrance, no Y-axis float */
+        style={{ width: '100%', maxWidth: '650px', position: 'relative', zIndex: 1 }}
       >
-        <Link href="/" style={{ color: '#52525b', textDecoration: 'none', fontSize: '1.1rem', transition: 'color 0.3s', display: 'inline-block', marginBottom: '40px' }}>
-          ← Назад
+        <Link href="/" style={{ 
+            color: '#666666', textDecoration: 'none', fontSize: '0.9rem', fontWeight: 600, 
+            display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '40px', 
+            transition: 'color 0.2s ease', textTransform: 'uppercase', letterSpacing: '1px' 
+          }}
+          onMouseEnter={(e) => e.currentTarget.style.color = '#000000'}
+          onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}
+        >
+          <span style={{ fontSize: '1.2rem' }}>←</span> Back
         </Link>
 
-        <h1 style={{ fontSize: '3.5rem', fontWeight: 800, letterSpacing: '-0.04em', marginBottom: '16px' }}>
-          Связаться.
+        <h1 style={{ fontSize: 'clamp(3rem, 8vw, 4.5rem)', fontWeight: 700, letterSpacing: '-0.02em', marginBottom: '16px', color: '#000000' }}>
+          Contact Us.
         </h1>
-        <p style={{ color: '#a1a1aa', fontSize: '1.2rem', lineHeight: '1.6', marginBottom: '40px' }}>
-          Оставьте заявку, и мы обсудим, как воплотить вашу идею в реальность.
+        <p style={{ color: '#666666', fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '48px' }}>
+          Submit a request, and we will discuss how to bring your project to reality.
         </p>
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
           
-          {/* Имя */}
           <div>
-            <label style={{ display: 'block', color: '#a1a1aa', marginBottom: '8px', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Ваше имя</label>
+            <label style={{ display: 'block', color: '#000000', marginBottom: '8px', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>Full Name</label>
             <input 
               required
               type="text" 
-              placeholder="Как к вам обращаться?"
+              placeholder="John Doe"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              style={{ width: '100%', boxSizing: 'border-box', padding: '16px 20px', background: '#121214', border: '1px solid #3f3f46', borderRadius: '12px', color: '#fff', fontSize: '1.1rem', outline: 'none', transition: 'border-color 0.3s' }}
-              onFocus={(e) => e.target.style.borderColor = '#a1a1aa'}
-              onBlur={(e) => e.target.style.borderColor = '#3f3f46'}
+              style={inputStyle}
+              onFocus={(e) => e.target.style.borderColor = '#0066cc'}
+              onBlur={(e) => e.target.style.borderColor = '#e0e0e0'}
             />
           </div>
 
-          {/* Контакт */}
           <div>
-            <label style={{ display: 'block', color: '#a1a1aa', marginBottom: '8px', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Email или Телефон</label>
+            <label style={{ display: 'block', color: '#000000', marginBottom: '8px', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>Email or Phone</label>
             <input 
               required
               type="text" 
-              placeholder="example@mail.com"
+              placeholder="contact@domain.com"
               value={formData.contact}
               onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-              style={{ width: '100%', boxSizing: 'border-box', padding: '16px 20px', background: '#121214', border: '1px solid #3f3f46', borderRadius: '12px', color: '#fff', fontSize: '1.1rem', outline: 'none', transition: 'border-color 0.3s' }}
-              onFocus={(e) => e.target.style.borderColor = '#a1a1aa'}
-              onBlur={(e) => e.target.style.borderColor = '#3f3f46'}
+              style={inputStyle}
+              onFocus={(e) => e.target.style.borderColor = '#0066cc'}
+              onBlur={(e) => e.target.style.borderColor = '#e0e0e0'}
             />
           </div>
 
-          {/* Интересующая услуга */}
           <div>
-            <label style={{ display: 'block', color: '#a1a1aa', marginBottom: '8px', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Интересующая услуга</label>
-            <select 
-              value={formData.serviceType}
-              onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-              style={{ width: '100%', boxSizing: 'border-box', padding: '16px 20px', background: '#121214', border: '1px solid #3f3f46', borderRadius: '12px', color: '#fff', fontSize: '1.1rem', outline: 'none', appearance: 'none', cursor: 'pointer', transition: 'border-color 0.3s' }}
-              onFocus={(e) => e.target.style.borderColor = '#a1a1aa'}
-              onBlur={(e) => e.target.style.borderColor = '#3f3f46'}
-            >
-              <option value="Общая консультация">Общая консультация</option>
-              <option value="Architectural Visual">Архитектурная 3D визуализация</option>
-              <option value="3D Product Design">3D-моделирование (Product Design)</option>
-              <option value="Web Engine">Разработка сайта (Web Engine)</option>
-              <option value="Brand Identity">Брендинг (Brand Identity)</option>
-            </select>
+            <label style={{ display: 'block', color: '#000000', marginBottom: '8px', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>Service Type</label>
+            <div style={{ position: 'relative' }}>
+              <select 
+                value={formData.serviceType}
+                onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
+                style={{ 
+                  ...inputStyle, 
+                  appearance: 'none', 
+                  cursor: 'pointer',
+                }}
+                onFocus={(e) => e.target.style.borderColor = '#0066cc'}
+                onBlur={(e) => e.target.style.borderColor = '#e0e0e0'}
+              >
+                <option value="General Consultation" style={{ backgroundColor: '#ffffff', color: '#000000' }}>General Consultation</option>
+                <option value="Architectural Visual" style={{ backgroundColor: '#ffffff', color: '#000000' }}>Architectural 3D Visualization</option>
+                <option value="3D Product Design" style={{ backgroundColor: '#ffffff', color: '#000000' }}>3D Product Design</option>
+                <option value="Web Engine" style={{ backgroundColor: '#ffffff', color: '#000000' }}>Web Development</option>
+                <option value="Brand Identity" style={{ backgroundColor: '#ffffff', color: '#000000' }}>Brand Identity</option>
+              </select>
+              <div style={{ position: 'absolute', right: '16px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#000000', fontSize: '0.8rem' }}>▼</div>
+            </div>
           </div>
 
-          {/* УСЛОВНЫЕ ПОЛЯ ДЛЯ 3D-МОДЕЛИРОВАНИЯ */}
           <AnimatePresence>
             {formData.serviceType === "3D Product Design" && (
               <motion.div 
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                style={{ display: 'flex', flexDirection: 'column', gap: '24px', overflow: 'hidden' }}
+                transition={{ duration: 0.2 }}
+                style={{ display: 'flex', flexDirection: 'column', gap: '28px', overflow: 'hidden' }}
               >
-                {/* Выбор цвета */}
                 <div>
-                  <label style={{ display: 'block', color: '#a1a1aa', marginBottom: '8px', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Желаемый цвет изделия</label>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px', background: '#121214', border: '1px solid #3f3f46', borderRadius: '12px', padding: '12px 20px', boxSizing: 'border-box' }}>
-                    <input 
-                      type="color" 
-                      value={formData.color}
-                      onChange={(e) => setFormData({ ...formData, color: e.target.value })}
-                      style={{ width: '40px', height: '40px', border: 'none', background: 'none', cursor: 'pointer', padding: 0 }}
-                    />
-                    <span style={{ color: '#fff', fontSize: '1.1rem', textTransform: 'uppercase', fontFamily: 'monospace' }}>
+                  <label style={{ display: 'block', color: '#000000', marginBottom: '8px', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>Desired Product Color</label>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px', backgroundColor: '#ffffff', border: '1px solid #e0e0e0', borderRadius: '0', padding: '12px 16px', boxSizing: 'border-box' }}>
+                    <div style={{
+                      width: '40px', height: '40px', borderRadius: '0', overflow: 'hidden', border: '1px solid #e0e0e0', display: 'flex', alignItems: 'center', justifyContent: 'center'
+                    }}>
+                      <input 
+                        type="color" 
+                        value={formData.color}
+                        onChange={(e) => setFormData({ ...formData, color: e.target.value })}
+                        style={{ width: '150%', height: '150%', border: 'none', background: 'none', cursor: 'pointer', padding: 0 }}
+                      />
+                    </div>
+                    <span style={{ color: '#000000', fontSize: '1rem', textTransform: 'uppercase', fontFamily: 'inherit', fontWeight: 600 }}>
                       {formData.color}
                     </span>
                   </div>
                 </div>
 
-                {/* Загрузка файла */}
                 <div style={{ position: 'relative' }}>
-                  <label style={{ display: 'block', color: '#a1a1aa', marginBottom: '8px', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
-                    Референс или чертеж (опционально)
+                  <label style={{ display: 'block', color: '#000000', marginBottom: '8px', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>
+                    Reference or Blueprint (Optional)
                   </label>
                   
                   <motion.div 
                     style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      width: '100%',
-                      boxSizing: 'border-box', // ВАЖНО: Решает проблему с обрезанной рамкой
-                      height: '160px',
-                      background: '#121214',
-                      border: '2px dashed #52525b', 
-                      borderRadius: '16px',
-                      cursor: 'pointer',
-                      textAlign: 'center',
-                      transition: 'border-color 0.3s ease, background 0.3s ease',
-                      padding: '20px',
-                      position: 'relative'
+                      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                      width: '100%', boxSizing: 'border-box', height: '160px',
+                      backgroundColor: '#ffffff', border: '1px dashed #cccccc', borderRadius: '0',
+                      cursor: 'pointer', textAlign: 'center', transition: 'border-color 0.2s ease',
+                      padding: '20px', position: 'relative'
                     }}
-                    whileHover={{ borderColor: '#a1a1aa', background: '#1a1a1d' }} 
+                    whileHover={{ borderColor: '#0066cc' }} 
                   >
                     <input 
                       type="file" 
                       onChange={(e) => setFile(e.target.files ? e.target.files[0] : null)}
                       style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: '100%',
-                        opacity: 0,
-                        cursor: 'pointer'
+                        position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer'
                       }}
                     />
                     
-                    <div style={{ color: '#a1a1aa', marginBottom: '16px' }}>
-                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 16L12 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        <path d="M9 11L12 8 15 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        <path d="M8 16H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        <path d="M20 12V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V6C4 4.89543 4.89543 4 6 4H12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <div style={{ color: file ? '#0066cc' : '#666666', marginBottom: '12px', transition: 'color 0.2s ease' }}>
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 16L12 8" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
+                        <path d="M9 11L12 8 15 11" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
+                        <path d="M8 16H16" stroke="currentColor" strokeWidth="2" strokeLinecap="square"/>
                       </svg>
                     </div>
                     
-                    <p style={{ color: '#fff', fontSize: '1rem', fontWeight: 500, margin: 0 }}>
-                      {file ? 'Файл выбран:' : 'Нажмите или перетащите файл'}
+                    <p style={{ color: '#000000', fontSize: '1rem', fontWeight: 600, margin: 0 }}>
+                      {file ? 'File ready for upload:' : 'Click or drag file here'}
                     </p>
-                    <p style={{ color: '#a1a1aa', fontSize: '0.85rem', marginTop: '6px', margin: 0 }}>
-                      {file ? file.name : '(До 25MB: PDF, JPG, DWG, 3DS)'}
+                    <p style={{ color: '#666666', fontSize: '0.85rem', marginTop: '8px', margin: 0 }}>
+                      {file ? file.name : '(Max 25MB: PDF, JPG, DWG, 3DS)'}
                     </p>
                   </motion.div>
                 </div>
@@ -212,34 +232,53 @@ const handleSubmit = async (e: React.FormEvent) => {
             )}
           </AnimatePresence>
 
-          {/* Сообщение */}
           <div>
-            <label style={{ display: 'block', color: '#a1a1aa', marginBottom: '8px', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px' }}>Задача (кратко)</label>
+            <label style={{ display: 'block', color: '#000000', marginBottom: '8px', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700 }}>Project Description</label>
             <textarea 
               required
-              rows={4}
-              placeholder="Опишите вашу задачу..."
+              rows={5}
+              placeholder="Briefly describe your project..."
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              style={{ width: '100%', boxSizing: 'border-box', padding: '16px 20px', background: '#121214', border: '1px solid #3f3f46', borderRadius: '12px', color: '#fff', fontSize: '1.1rem', outline: 'none', resize: 'vertical', transition: 'border-color 0.3s' }}
-              onFocus={(e) => e.target.style.borderColor = '#a1a1aa'}
-              onBlur={(e) => e.target.style.borderColor = '#3f3f46'}
+              style={{ ...inputStyle, resize: 'vertical' }}
+              onFocus={(e) => e.target.style.borderColor = '#0066cc'}
+              onBlur={(e) => e.target.style.borderColor = '#e0e0e0'}
             />
           </div>
 
-          <motion.button 
+          <button 
             type="submit"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            style={{ width: '100%', boxSizing: 'border-box', padding: '20px 0', marginTop: '10px', background: '#fafafa', color: '#09090b', border: 'none', borderRadius: '12px', fontSize: '1.2rem', fontWeight: 700, cursor: 'pointer' }}
+            style={{ 
+              width: '100%', padding: '16px 0', marginTop: '8px', 
+              backgroundColor: '#000000', color: '#ffffff', border: '1px solid #000000', borderRadius: '0', 
+              fontSize: '1rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px',
+              cursor: 'pointer', transition: 'all 0.2s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#0066cc';
+              e.currentTarget.style.borderColor = '#0066cc';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = '#000000';
+              e.currentTarget.style.borderColor = '#000000';
+            }}
           >
-            Отправить заявку
-          </motion.button>
+            Submit Request
+          </button>
 
-          {status && (
-            <div style={{ marginTop: '16px', textAlign: 'center', color: status.includes('✅') ? '#4ade80' : '#f87171', fontSize: '1.1rem', fontWeight: 500 }}>
-              {status}
-            </div>
+          {status.show && (
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              style={{ 
+                marginTop: '8px', textAlign: 'left', fontSize: '0.9rem', fontWeight: 600,
+                padding: '16px', border: `1px solid ${status.isError ? '#cc0000' : '#0066cc'}`,
+                color: status.isError ? '#cc0000' : '#0066cc',
+                backgroundColor: '#ffffff'
+              }}
+            >
+              {status.text}
+            </motion.div>
           )}
         </form>
 

@@ -47,6 +47,17 @@ const articles: Record<number, any> = {
       
       Особенно впечатляет новая система частичного рендеринга (PPR), которая позволяет мгновенно отдавать статичную часть страницы, пока динамика догружается в фоне. Это именно то, что нужно для премиальных интернет-магазинов с высокой нагрузкой.`,
     imageText: "Performance: Next.js 16 benchmarks"
+  },
+  5: {
+    category: "Development",
+    title: "С чего начать путь в IT: Гайд для новичков",
+    date: "20 Февраля, 2026",
+    content: `Пошаговый план: от выбора языка программирования до первой работы в студии дизайна.
+      
+      Индустрия меняется, и старые советы больше не работают. Не пытайтесь выучить всё сразу. Выберите один стек, поймите его фундаментальные принципы и сразу начинайте строить реальные проекты.
+      
+      В этой статье мы разберем минимальный набор навыков, который необходим инженеру в 2026 году, чтобы оставаться востребованным на рынке.`,
+    imageText: "Roadmap: Engineer 2026"
   }
 };
 
@@ -55,81 +66,168 @@ export default function ArticlePage() {
   const id = Number(params.id);
   const post = articles[id];
 
-  // Логика для следующей статьи (зацикливание)
-  const nextId = id >= 4 ? 1 : id + 1;
+  // Fixed the looping logic to account for 5 articles instead of 4
+  const nextId = id >= 5 ? 1 : id + 1;
   const nextPost = articles[nextId];
 
-  if (!post) return <div style={{ color: '#fff', textAlign: 'center', paddingTop: '200px' }}>Статья не найдена</div>;
+  if (!post) return (
+    <div style={{ color: '#000000', textAlign: 'center', paddingTop: '200px', fontSize: '1.5rem', backgroundColor: '#ffffff', minHeight: '100vh', fontWeight: 600 }}>
+      Article not found.
+    </div>
+  );
 
   return (
-    <main style={{ paddingTop: '160px', paddingBottom: '100px', paddingLeft: '8%', paddingRight: '8%', maxWidth: '1200px', margin: '0 auto' }}>
+    <main style={{ 
+      paddingTop: '160px', 
+      paddingBottom: '100px', 
+      paddingLeft: '8%', 
+      paddingRight: '8%', 
+      backgroundColor: '#ffffff', /* Pure white */
+      minHeight: '100vh',
+      position: 'relative'
+    }}>
       
-      <Link href="/blog" style={{ color: '#52525b', textDecoration: 'none', fontSize: '1.1rem', transition: 'color 0.3s' }}>
-        ← Назад в блог
-      </Link>
+      {/* 🔥 DELETED: Background neon radial-gradient blur (overhead light) */}
 
-      <motion.article
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        style={{ marginTop: '40px' }}
-      >
-        <div style={{ marginBottom: '60px' }}>
-          <span style={{ 
-            color: '#fff', fontSize: '0.9rem', fontWeight: 600, textTransform: 'uppercase', 
-            letterSpacing: '2px', background: '#27272a', padding: '6px 16px', borderRadius: '6px' 
+      <div style={{ maxWidth: '800px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+        <Link href="/blog" style={{ 
+          color: '#666666', 
+          textDecoration: 'none', 
+          fontSize: '0.9rem', 
+          fontWeight: 600, 
+          display: 'inline-flex', 
+          alignItems: 'center', 
+          gap: '8px', 
+          marginBottom: '60px',
+          textTransform: 'uppercase',
+          letterSpacing: '1px',
+          transition: 'color 0.2s ease'
+        }}
+        onMouseEnter={(e) => e.currentTarget.style.color = '#000000'}
+        onMouseLeave={(e) => e.currentTarget.style.color = '#666666'}
+        >
+          <span style={{ fontSize: '1.2rem' }}>←</span> Back
+        </Link>
+
+        <motion.article
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          {/* Article Header */}
+          <div style={{ marginBottom: '60px', textAlign: 'left' }}>
+            <span style={{ 
+              color: '#000000', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', 
+              letterSpacing: '1px', backgroundColor: '#ffffff', padding: '6px 12px', borderRadius: '0',
+              border: '1px solid #000000', display: 'inline-block', marginBottom: '24px'
+            }}>
+              {post.category}
+            </span>
+            <h1 style={{ 
+              fontSize: 'clamp(2.5rem, 6vw, 4rem)', 
+              fontWeight: 700, 
+              letterSpacing: '-0.02em', 
+              margin: '0 0 24px 0', 
+              lineHeight: '1.1',
+              color: '#000000'
+            }}>
+              {post.title}
+            </h1>
+            <p style={{ color: '#666666', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 }}>
+              {post.date} <span style={{ color: '#0066cc', margin: '0 10px' }}>|</span> READ: 6 MIN
+            </p>
+          </div>
+
+          {/* Flat Image Placeholder */}
+          <div style={{ 
+            width: '100%', 
+            height: '400px', 
+            backgroundColor: '#ffffff', 
+            border: '1px solid #e0e0e0', 
+            borderRadius: '0', /* Strict rectangle */
+            marginBottom: '80px',
+            display: 'flex', 
+            justifyContent: 'center', 
+            alignItems: 'center', 
+            color: '#666666', 
+            fontSize: '1rem',
+            textTransform: 'uppercase',
+            letterSpacing: '1px',
+            fontWeight: 500
+            /* Removed backdropFilter and inset box-shadow */
           }}>
-            {post.category}
-          </span>
-          <h1 style={{ fontSize: '4.5rem', fontWeight: 800, letterSpacing: '-0.04em', margin: '32px 0 16px 0', lineHeight: '1.1' }}>
-            {post.title}
-          </h1>
-          <p style={{ color: '#52525b', fontSize: '1.1rem' }}>{post.date} — Чтение на 6 минут</p>
-        </div>
+            [ {post.imageText} ]
+          </div>
 
-        <div style={{ 
-          width: '100%', height: '500px', background: 'linear-gradient(145deg, #18181b 0%, #09090b 100%)', 
-          border: '1px solid #27272a', borderRadius: '32px', marginBottom: '60px',
-          display: 'flex', justifyContent: 'center', alignItems: 'center', color: '#3f3f46', fontSize: '1.2rem'
-        }}>
-          [{post.imageText}]
-        </div>
+          {/* Article Content */}
+          <div style={{ 
+            color: '#333333', /* Dark gray for optimal long-form reading contrast */
+            fontSize: '1.25rem', 
+            lineHeight: '1.8', 
+            whiteSpace: 'pre-line',
+            fontWeight: 400
+          }}>
+            {/* Brutalist Drop Cap */}
+            <span style={{ 
+              float: 'left', fontSize: '4rem', lineHeight: '0.8', paddingTop: '8px', 
+              paddingRight: '16px', fontWeight: 700, color: '#000000' 
+            }}>
+              {post.content.charAt(0)}
+            </span>
+            {post.content.substring(1)}
+          </div>
 
-        <div style={{ 
-          maxWidth: '800px', margin: '0 auto', color: '#a1a1aa', fontSize: '1.3rem', 
-          lineHeight: '1.8', whiteSpace: 'pre-line' 
-        }}>
-          {post.content}
-          
-          {/* НОВАЯ НАВИГАЦИЯ ВМЕСТО ССЫЛКИ "СВЯЗАТЬСЯ" */}
-          <div style={{ marginTop: '100px', paddingTop: '60px', borderTop: '1px solid #27272a' }}>
-            <p style={{ color: '#52525b', fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '30px' }}>
-              Читать далее
+          {/* "READ NEXT" Navigation */}
+          <div style={{ marginTop: '120px', paddingTop: '80px', borderTop: '1px solid #e0e0e0' }}>
+            <p style={{ color: '#0066cc', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '24px', fontWeight: 700 }}>
+              Next Article
             </p>
 
-            <Link href={`/blog/${nextId}`} style={{ textDecoration: 'none' }}>
-              <motion.div 
-                whileHover={{ x: 10 }}
+            <Link href={`/blog/${nextId}`} style={{ textDecoration: 'none', display: 'block' }}>
+              <div 
                 style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.querySelector('h3').style.color = '#0066cc';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.querySelector('h3').style.color = '#000000';
+                }}
               >
-                <h3 style={{ color: '#fff', fontSize: '2.5rem', fontWeight: 700, margin: 0, maxWidth: '80%', lineHeight: '1.2' }}>
+                <h3 style={{ 
+                  color: '#000000', fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 700, margin: 0, 
+                  maxWidth: '85%', lineHeight: '1.2', letterSpacing: '-0.02em', transition: 'color 0.2s ease'
+                }}>
                   {nextPost.title}
                 </h3>
-                <span style={{ color: '#fff', fontSize: '2.5rem' }}>→</span>
-              </motion.div>
+                <span style={{ color: '#0066cc', fontSize: '2.5rem', fontWeight: 400 }}>→</span>
+              </div>
             </Link>
 
-            <div style={{ marginTop: '80px', textAlign: 'center' }}>
+            <div style={{ marginTop: '80px', textAlign: 'left' }}>
               <Link href="/blog" style={{ 
-                color: '#52525b', textDecoration: 'none', fontSize: '1rem', padding: '12px 24px',
-                border: '1px solid #27272a', borderRadius: '30px', transition: 'all 0.3s'
-              }}>
-                Все статьи
+                color: '#000000', 
+                textDecoration: 'none', 
+                fontSize: '1rem', 
+                fontWeight: 600,
+                padding: '16px 32px',
+                border: '1px solid #000000', 
+                borderRadius: '0', /* Strict rectangle button */
+                transition: 'all 0.2s ease',
+                backgroundColor: '#ffffff',
+                textTransform: 'uppercase',
+                letterSpacing: '1px',
+                display: 'inline-block'
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#0066cc'; e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.borderColor = '#0066cc'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#ffffff'; e.currentTarget.style.color = '#000000'; e.currentTarget.style.borderColor = '#000000'; }}
+              >
+                View All Articles
               </Link>
             </div>
           </div>
-        </div>
-      </motion.article>
+
+        </motion.article>
+      </div>
     </main>
   );
 }

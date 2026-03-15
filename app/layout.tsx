@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/src/components/Navbar";
 import ContactModal from "@/src/components/ContactModal";
+import Footer from "@/src/components/footer";
 
 
 export const metadata: Metadata = {
@@ -19,7 +20,8 @@ export default function RootLayout({
       <body>
         <Navbar />
         {children}
-        <ContactModal /> {/* <-- Добавь модалку сюда, перед закрывающим </body> */}
+        <ContactModal />
+        <Footer /> 
       </body>
     </html>
   );

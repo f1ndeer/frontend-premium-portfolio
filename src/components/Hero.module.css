@@ -9,69 +9,67 @@
     justify-content: center;
     text-align: center;
     padding: 0 24px;
-    overflow: hidden;
+    background-color: #ffffff;
+    /* Pure white background */
 }
 
-.glow {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
-    background: var(--accent-glow);
-    border-radius: 50%;
-    filter: blur(120px);
-    z-index: 0;
-}
+
+/* 🔥 DELETED: .glow and @keyframes pulseGlow 
+  Zero background effects. The whitespace is now the feature.
+*/
 
 .content {
-    position: relative;
-    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
+    max-width: 800px;
+    /* Constrains the layout for better readability */
 }
 
 .title {
-    font-size: clamp(3rem, 8vw, 7rem);
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    /* Capped the max size slightly for a tighter grid */
     font-weight: 700;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.02em;
     line-height: 1.1;
     margin: 0 0 24px 0;
-    /* Эффект градиентного текста (Apple style) */
-    background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.4) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: #000000;
+    /* Replaced the Apple-style gradient with solid high-contrast black */
 }
 
 .subtitle {
     font-size: clamp(1.2rem, 2vw, 1.5rem);
-    color: var(--text-muted);
-    font-weight: 300;
-    max-width: 600px;
+    color: #666666;
+    /* Neutral mid-gray */
+    font-weight: 400;
+    max-width: 650px;
     margin: 0 0 40px 0;
-    line-height: 1.5;
-    letter-spacing: 0.02em;
+    line-height: 1.6;
 }
+
+
+/* Flat, rectangular CTA */
 
 .button {
-    padding: 16px 32px;
+    padding: 16px 40px;
     font-size: 1.1rem;
-    font-weight: 500;
-    color: #fff;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 40px;
+    font-weight: 600;
+    color: #000000;
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    /* Thin black border */
+    border-radius: 0;
+    /* Strict rectangle, absolutely no curves */
     cursor: pointer;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    transition: background 0.3s ease;
-    /* Оставили только плавную смену фона */
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
+
+/* Instant color inversion for hover, no scaling or shadows */
+
 .button:hover {
-    background: rgba(255, 255, 255, 0.15);
-    /* Чуть светлее фон при наведении, без теней */
+    background-color: #0066cc;
+    /* Standard blue accent */
+    color: #ffffff;
+    border-color: #0066cc;
 }

@@ -39,78 +39,102 @@ const projects = [
 
 export default function CasesPage() {
   return (
-    <main style={{ paddingTop: '160px', paddingBottom: '100px', paddingLeft: '8%', paddingRight: '8%', minHeight: '100vh', background: 'var(--bg-color)' }}>
+    <main style={{ 
+      paddingTop: '160px', 
+      paddingBottom: '100px', 
+      paddingLeft: '8%', 
+      paddingRight: '8%', 
+      minHeight: '100vh', 
+      backgroundColor: '#ffffff', /* Pure white background */
+      position: 'relative',
+      overflow: 'hidden'
+    }}>
       
-      {/* Заголовок страницы */}
+      {/* 🔥 DELETED: Background neon radial-gradient blur */}
+
+      {/* Page Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        style={{ marginBottom: '80px' }}
+        transition={{ duration: 0.4 }} /* Snappier animation */
+        style={{ marginBottom: '80px', position: 'relative', zIndex: 1 }}
       >
-        <h1 style={{ fontSize: 'clamp(3rem, 8vw, 5rem)', fontWeight: 800, letterSpacing: '-0.05em', color: 'var(--text-main)', marginBottom: '24px' }}>
-          Проекты.
+        <span style={{ color: '#666666', textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.85rem', fontWeight: 600 }}>
+          Featured Work
+        </span>
+        <h1 style={{ fontSize: 'clamp(3.5rem, 8vw, 5.5rem)', fontWeight: 700, letterSpacing: '-0.02em', color: '#000000', margin: '16px 0 24px 0' }}>
+          Projects.
         </h1>
-        <p style={{ color: 'var(--text-muted)', fontSize: '1.4rem', maxWidth: '700px', lineHeight: '1.6' }}>
-          От идеи до реализации. Мы создаем продукты, которые меняют правила игры в индустрии дизайна и технологий.
+        <p style={{ color: '#666666', fontSize: '1.2rem', maxWidth: '700px', lineHeight: '1.6' }}>
+          From concept to deployment. We engineer products that redefine industry standards and drive measurable impact.
         </p>
       </motion.div>
 
-      {/* Сетка проектов */}
+      {/* Projects Grid */}
       <div style={{ 
         display: 'grid', 
-        gridTemplateColumns: 'repeat(auto-fill, minmax(550px, 1fr))', 
-        gap: '60px' 
+        gridTemplateColumns: 'repeat(auto-fill, minmax(500px, 1fr))', 
+        gap: '40px',
+        position: 'relative',
+        zIndex: 1
       }}>
         {projects.map((project, index) => (
           <motion.div
             key={project.id}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: index * 0.1, duration: 0.6 }}
+            transition={{ delay: index * 0.05, duration: 0.3 }} /* Sped up the stagger load */
+            style={{ height: '100%' }}
           >
-            <Link href={project.link} style={{ textDecoration: 'none' }}>
+            <Link href={project.link} style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
               <motion.div
-                whileHover={{ y: -10 }}
+                whileHover={{ borderColor: '#0066cc' }} /* Flat color swap instead of floating */
                 style={{
-                  background: 'var(--card-bg)',
-                  border: '1px solid var(--card-border)',
-                  borderRadius: '40px',
-                  padding: '60px 50px',
+                  backgroundColor: '#ffffff',
+                  border: '1px solid #e0e0e0',
+                  borderRadius: '0', /* Strict rectangle */
+                  padding: '48px',
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   cursor: 'pointer',
-                  backdropFilter: 'blur(10px)',
-                  transition: 'border-color 0.3s ease'
+                  transition: 'border-color 0.2s ease', /* Crisp hover transition */
+                  boxSizing: 'border-box'
+                  /* Removed backdropFilter and box-shadows entirely */
                 }}
               >
                 <div>
-                  <span style={{ 
-                    color: 'var(--text-main)', 
-                    fontSize: '0.8rem', 
-                    fontWeight: 700, 
-                    textTransform: 'uppercase', 
-                    letterSpacing: '3px',
-                    opacity: 0.5
-                  }}>
-                    {project.category}
-                  </span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+                    <span style={{ 
+                      color: '#666666', 
+                      fontSize: '0.85rem', 
+                      fontWeight: 700, 
+                      textTransform: 'uppercase', 
+                      letterSpacing: '1px',
+                    }}>
+                      {project.category}
+                    </span>
+                    <span style={{ color: '#cccccc', fontSize: '1.2rem', fontWeight: 500, fontFamily: 'inherit' }}>
+                      0{project.id}
+                    </span>
+                  </div>
+                  
                   <h2 style={{ 
-                    fontSize: '2.8rem', 
+                    fontSize: '2rem', 
                     fontWeight: 700, 
-                    color: 'var(--text-main)', 
-                    margin: '20px 0',
-                    lineHeight: '1.1'
+                    color: '#000000', 
+                    margin: '0 0 24px 0',
+                    lineHeight: '1.2',
+                    letterSpacing: '-0.02em'
                   }}>
                     {project.title}
                   </h2>
                   <p style={{ 
-                    color: 'var(--text-muted)', 
-                    fontSize: '1.2rem', 
-                    lineHeight: '1.7',
+                    color: '#666666', 
+                    fontSize: '1.1rem', 
+                    lineHeight: '1.6',
                     marginBottom: '40px'
                   }}>
                     {project.description}
@@ -121,11 +145,12 @@ export default function CasesPage() {
                   {project.tech.map(t => (
                     <span key={t} style={{ 
                       padding: '8px 16px', 
-                      borderRadius: '30px', 
-                      border: '1px solid var(--card-border)',
+                      borderRadius: '0', /* Enforcing the rectangular geometry */
+                      border: '1px solid #e0e0e0',
                       fontSize: '0.85rem',
-                      color: 'var(--text-main)',
-                      background: 'rgba(255,255,255,0.03)'
+                      fontWeight: 600,
+                      color: '#000000',
+                      backgroundColor: '#ffffff' /* Removed translucent black backgrounds */
                     }}>
                       {t}
                     </span>

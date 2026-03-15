@@ -1,0 +1,106 @@
+/* src/components/SpecMatrix.module.css */
+
+.section {
+    padding: 0 8% 120px 8%;
+    background-color: #ffffff;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* Строгий архитектурный заголовок для блока */
+
+.header {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #000000;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.headerLine {
+    height: 1px;
+    background-color: #000000;
+    flex-grow: 1;
+    /* Линия уходит вправо до конца контейнера */
+}
+
+
+/* Сам контейнер таблицы */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    background-color: #e0e0e0;
+    /* Цвет наших 1px линий сетки */
+    border: 1px solid #e0e0e0;
+    /* Внешняя рамка */
+    gap: 1px;
+    /* Толщина внутренних разделителей */
+}
+
+.cell {
+    background-color: #ffffff;
+    /* Перекрывает фон сетки, оставляя только линии */
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background-color 0.2s ease;
+    cursor: default;
+}
+
+
+/* Плоский, резкий hover-эффект инверсии */
+
+.cell:hover {
+    background-color: #000000;
+}
+
+.label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666666;
+    transition: color 0.2s ease;
+}
+
+.cell:hover .label {
+    color: #999999;
+    /* Немного приглушаем серый на черном фоне */
+}
+
+.value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #000000;
+    margin-top: 24px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    transition: color 0.2s ease;
+}
+
+.cell:hover .value {
+    color: #ffffff;
+    /* Текст становится белым при наведении */
+}
+
+
+/* Мобильная адаптация: таблица схлопывается в 2 колонки, затем в 1 */
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

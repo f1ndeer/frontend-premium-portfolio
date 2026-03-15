@@ -1,13 +1,15 @@
 /* src/components/ProductShowcase.module.css */
 
 .section {
-    padding: 120px 24px;
+    padding: 80px 24px;
+    /* Tightened up the spacing for a more structured, less "airy" feel */
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 160px;
-    /* Огромные отступы между продуктами, как у Apple */
+    gap: 80px;
+    /* Reduced from 160px */
+    background-color: #ffffff;
 }
 
 .row {
@@ -17,7 +19,7 @@
 }
 
 
-/* Переворачиваем каждый четный блок (шахматный порядок) */
+/* Keeping the alternating layout as it provides good structural rhythm */
 
 .row:nth-child(even) {
     flex-direction: row-reverse;
@@ -33,79 +35,102 @@
 .title {
     font-size: clamp(2.5rem, 5vw, 4rem);
     font-weight: 700;
-    letter-spacing: -0.03em;
-    color: #ffffff;
+    letter-spacing: -0.02em;
+    color: #000000;
     margin: 0 0 16px 0;
     line-height: 1.1;
 }
 
 .subtitle {
     font-size: 1.25rem;
-    color: var(--text-muted, #a1a1aa);
-    font-weight: 300;
-    line-height: 1.5;
+    color: #666666;
+    font-weight: 400;
+    line-height: 1.6;
     margin: 0 0 40px 0;
 }
 
 .price {
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #000000;
     margin-bottom: 32px;
+    letter-spacing: -0.02em;
 }
 
 .button {
-    padding: 14px 28px;
+    padding: 16px 32px;
     font-size: 1rem;
-    font-weight: 500;
-    color: #000;
+    font-weight: 600;
+    color: #000000;
     background: #ffffff;
-    border-radius: 40px;
-    border: none;
+    border-radius: 0;
+    /* Strict rectangle */
+    border: 1px solid #000000;
+    /* Thin black border */
     cursor: pointer;
-    transition: transform 0.3s ease, background 0.3s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
+
+/* Flat hover state: inverts to the accent color */
+
 .button:hover {
-    transform: scale(1.05);
-    background: #e4e4e7;
+    background-color: #0066cc;
+    color: #ffffff;
+    border-color: #0066cc;
 }
 
 .imageBlock {
     flex: 1;
     height: 600px;
     width: 100%;
-    border-radius: 32px;
-    background: linear-gradient(135deg, #171717 0%, #0a0a0a 100%);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0;
+    /* Removed 32px rounded corners */
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     position: relative;
+    transition: border-color 0.2s ease;
 }
 
 
-/* Заглушка для фото/рендера продукта */
+/* Removed the breathing/neon effects and scale transforms */
+
+.imageBlock:hover {
+    border-color: #0066cc;
+    /* Simple border highlight */
+}
 
 .placeholderText {
-    color: rgba(255, 255, 255, 0.2);
-    font-family: monospace;
+    color: #666666;
+    font-family: sans-serif;
+    /* Switched from monospace to match typography */
     font-size: 1.2rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.imageBlock:hover .placeholderText {
+    color: #0066cc;
 }
 
 
-/* На мобильных всё выстраивается в колонку */
+/* Mobile responsive adjustments */
 
 @media (max-width: 968px) {
     .row,
     .row:nth-child(even) {
         flex-direction: column;
         gap: 40px;
-        text-align: center;
+        text-align: left;
+        /* Kept text left-aligned for better readability in a flat design */
     }
     .textBlock {
-        align-items: center;
+        align-items: flex-start;
     }
     .imageBlock {
         height: 400px;
