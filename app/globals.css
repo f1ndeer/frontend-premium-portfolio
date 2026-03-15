@@ -1,0 +1,61 @@
+/* src/app/globals.css */
+
+:root {
+    /* ☀️ FLAT LIGHT THEME (DEFAULT) */
+    --bg-color: #ffffff;
+    /* Pure white */
+    --text-main: #000000;
+    /* Pure black */
+    --text-muted: #666666;
+    /* Neutral mid-gray */
+    --accent-color: #0066cc;
+    /* Flat blue accent */
+    --border-color: #e0e0e0;
+    /* Standard light border */
+    /* 🔥 DELETED: All --accent-glow, --card-bg, and --nav-bg variables. 
+      No more RGBA or glassmorphism. Components should use solid #ffffff or #000000.
+    */
+}
+
+
+/* Optional: If you still want a dark mode toggle, it must be stark and flat */
+
+[data-theme="dark"] {
+    --bg-color: #000000;
+    /* Pure black */
+    --text-main: #ffffff;
+    /* Pure white */
+    --text-muted: #999999;
+    --accent-color: #0066cc;
+    --border-color: #333333;
+}
+
+html,
+body {
+    padding: 0;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    /* Inter is perfect for this flat, highly readable aesthetic */
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    /* Snappy, 0.2s transition instead of a slow, floaty 0.5s one */
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+
+/* Flat, high-contrast text selection instead of a translucent cyber-glow */
+
+::selection {
+    background: var(--accent-color);
+    color: #ffffff;
+}
+
+
+/* 🔥 DELETED: ::-webkit-scrollbar { width: 0px; }
+  Usability over aesthetics. Hidden scrollbars frustrate users. 
+  Let the browser render its default, native scrollbar. 
+*/

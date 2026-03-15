@@ -1,0 +1,138 @@
+/* src/components/ProductShowcase.module.css */
+
+.section {
+    padding: 80px 24px;
+    /* Tightened up the spacing for a more structured, less "airy" feel */
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    /* Reduced from 160px */
+    background-color: #ffffff;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+
+/* Keeping the alternating layout as it provides good structural rhythm */
+
+.row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.textBlock {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #000000;
+    margin: 0 0 16px 0;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: #666666;
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 0 0 40px 0;
+}
+
+.price {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #000000;
+    margin-bottom: 32px;
+    letter-spacing: -0.02em;
+}
+
+.button {
+    padding: 16px 32px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #000000;
+    background: #ffffff;
+    border-radius: 0;
+    /* Strict rectangle */
+    border: 1px solid #000000;
+    /* Thin black border */
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+
+/* Flat hover state: inverts to the accent color */
+
+.button:hover {
+    background-color: #0066cc;
+    color: #ffffff;
+    border-color: #0066cc;
+}
+
+.imageBlock {
+    flex: 1;
+    height: 600px;
+    width: 100%;
+    border-radius: 0;
+    /* Removed 32px rounded corners */
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.2s ease;
+}
+
+
+/* Removed the breathing/neon effects and scale transforms */
+
+.imageBlock:hover {
+    border-color: #0066cc;
+    /* Simple border highlight */
+}
+
+.placeholderText {
+    color: #666666;
+    font-family: sans-serif;
+    /* Switched from monospace to match typography */
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.imageBlock:hover .placeholderText {
+    color: #0066cc;
+}
+
+
+/* Mobile responsive adjustments */
+
+@media (max-width: 968px) {
+    .row,
+    .row:nth-child(even) {
+        flex-direction: column;
+        gap: 40px;
+        text-align: left;
+        /* Kept text left-aligned for better readability in a flat design */
+    }
+    .textBlock {
+        align-items: flex-start;
+    }
+    .imageBlock {
+        height: 400px;
+    }
+}

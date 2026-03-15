@@ -1,0 +1,110 @@
+/* src/components/Testimonials.module.css */
+
+.section {
+    padding: 120px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    background-color: #ffffff;
+    /* Pure white background */
+}
+
+.title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    /* Slightly reduced weight for cleaner typography */
+    letter-spacing: -0.02em;
+    color: #000000;
+    margin: 0 0 16px 0;
+}
+
+
+/* Replaced the purple gradient with a flat light blue accent */
+
+.highlight {
+    color: #0066cc;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: #666666;
+    /* Neutral mid-gray */
+    font-weight: 400;
+    margin: 0 0 80px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+    text-align: left;
+}
+
+.card {
+    padding: 40px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    /* Thin, neutral gray border */
+    border-radius: 0;
+    /* Strict simple rectangles, no curves */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s ease;
+    /* Fast, simple transition */
+}
+
+
+/* Flat hover state: only changes the border color to the accent blue */
+
+.card:hover {
+    border-color: #0066cc;
+}
+
+.quote {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #333333;
+    /* High readability dark gray */
+    font-weight: 400;
+    margin-bottom: 32px;
+}
+
+
+/* Simplified quotation mark styling */
+
+.quote::before {
+    content: '"';
+    font-size: 3rem;
+    color: #cccccc;
+    display: block;
+    line-height: 1;
+    margin-bottom: 16px;
+    font-family: sans-serif;
+    /* Switched to sans-serif to match the modern/flat vibe */
+    transition: color 0.2s ease;
+}
+
+.card:hover .quote::before {
+    color: #0066cc;
+}
+
+.authorBox {
+    display: flex;
+    flex-direction: column;
+}
+
+.authorName {
+    font-weight: 600;
+    color: #000000;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+}
+
+.authorRole {
+    color: #888888;
+    font-size: 0.85rem;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
