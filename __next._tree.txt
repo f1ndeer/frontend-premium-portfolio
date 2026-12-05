@@ -1,0 +1,3 @@
+:HL["/frontend-premium-portfolio/_next/static/chunks/e2f36340d9ffb42e.css","style"]
+:HL["/frontend-premium-portfolio/_next/static/chunks/bc813a6df47b1fda.css","style"]
+0:{"buildId":"alFXF5YSoGSof6M9houyV","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
